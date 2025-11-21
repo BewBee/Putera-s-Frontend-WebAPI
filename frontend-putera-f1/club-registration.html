@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Club - Ferrari F1 Theme</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🏎️ STUDENT CLUB PORTAL</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">🏁 HOME</a></li>
+                <li><a href="club-registration.html" class="active">🔧 REGISTER CLUB</a></li>
+                <li><a href="member-registration.html">🏆 JOIN CLUB</a></li>
+                <li><a href="view-report.html">📊 REPORTS</a></li>
+                <li><a href="about.html">ℹ️ ABOUT</a></li>
+                <li><a href="faq.html">❓ FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="form-section">
+        <div class="container">
+            <h2 class="section-title">🔧 REGISTER NEW TEAM</h2>
+            <div id="alert" class="alert"></div>
+            <div class="form-container">
+                <form id="clubForm" onsubmit="registerClub(event)">
+                    <div class="form-group">
+                        <label for="clubName">🏁 TEAM NAME *</label>
+                        <input type="text" id="clubName" required placeholder="Enter team name">
+                    </div>
+                    <div class="form-group">
+                        <label for="clubCategory">📋 CATEGORY *</label>
+                        <select id="clubCategory" required>
+                            <option value="">SELECT CATEGORY</option>
+                            <option value="Academic">ACADEMIC</option>
+                            <option value="Sports">SPORTS</option>
+                            <option value="Arts & Culture">ARTS & CULTURE</option>
+                            <option value="Community Service">COMMUNITY SERVICE</option>
+                            <option value="Technology">TECHNOLOGY</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">📝 DESCRIPTION</label>
+                        <textarea id="description" placeholder="Describe your team"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="advisorName">👤 TEAM PRINCIPAL</label>
+                        <input type="text" id="advisorName" placeholder="Enter team principal name">
+                    </div>
+                    <button type="submit" class="btn btn-ferrari" style="width: 100%;">
+                        🏁 REGISTER TEAM
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text">© 2025 STUDENT CLUB PORTAL | FERRARI F1 THEME</p>
+                <p class="footer-dev">DEVELOPED BY PUTERA ADAM FAISAL</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script src="script.js"></script>
+</body>
+</html>

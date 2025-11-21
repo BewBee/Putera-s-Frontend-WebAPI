@@ -1,0 +1,839 @@
+/* ================================================
+   FERRARI F1 RACING THEME - PUTERA'S FRONTEND
+   Red & Yellow Classic Racing Design
+   ================================================ */
+
+/* ===== FERRARI COLOR PALETTE ===== */
+:root {
+    --ferrari-red: #DC0000;
+    --ferrari-red-dark: #8B0000;
+    --racing-yellow: #FFC906;
+    --carbon-black: #000000;
+    --pit-grey: #1A1A1A;
+    --white: #FFFFFF;
+    --neon-green: #00FF00;
+    --silver: #C0C0C0;
+}
+
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Rajdhani', 'Orbitron', sans-serif;
+    line-height: 1.6;
+    color: var(--white);
+    background-color: var(--pit-grey);
+    background-image: 
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 50px,
+            rgba(255, 201, 6, 0.03) 50px,
+            rgba(255, 201, 6, 0.03) 51px
+        );
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== FERRARI NAVIGATION ===== */
+.navbar {
+    background: linear-gradient(
+        135deg,
+        var(--carbon-black) 0%,
+        var(--ferrari-red) 50%,
+        var(--carbon-black) 100%
+    );
+    padding: 0;
+    box-shadow: 0 5px 20px rgba(220, 0, 0, 0.5);
+    border-bottom: 5px solid var(--racing-yellow);
+    position: relative;
+    overflow: hidden;
+}
+
+.navbar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 201, 6, 0.3),
+        transparent
+    );
+    animation: navGlow 3s infinite;
+}
+
+@keyframes navGlow {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.logo {
+    color: var(--racing-yellow);
+    font-size: 1.8rem;
+    font-weight: 900;
+    font-family: 'Orbitron', monospace;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 
+        0 0 10px var(--racing-yellow),
+        0 0 20px var(--racing-yellow),
+        2px 2px 4px var(--carbon-black);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 0;
+}
+
+.nav-menu li {
+    position: relative;
+}
+
+.nav-menu a {
+    color: var(--white);
+    text-decoration: none;
+    padding: 1rem 1.5rem;
+    display: block;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-menu a::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: var(--racing-yellow);
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::before,
+.nav-menu a.active::before {
+    width: 100%;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    background: rgba(220, 0, 0, 0.3);
+    color: var(--racing-yellow);
+}
+
+/* ===== FERRARI HERO SECTION ===== */
+.hero {
+    background: 
+        linear-gradient(
+            135deg,
+            rgba(0, 0, 0, 0.9),
+            rgba(220, 0, 0, 0.7),
+            rgba(0, 0, 0, 0.9)
+        ),
+        repeating-linear-gradient(
+            45deg,
+            #000 0px,
+            #000 10px,
+            #1a1a1a 10px,
+            #1a1a1a 20px
+        );
+    padding: 80px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 8px solid var(--racing-yellow);
+}
+
+.hero::before {
+    content: '🏁';
+    position: absolute;
+    font-size: 300px;
+    opacity: 0.05;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.racing-stripe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--ferrari-red) 0px,
+        var(--ferrari-red) 20px,
+        var(--racing-yellow) 20px,
+        var(--racing-yellow) 40px
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    font-family: 'Orbitron', monospace;
+    text-transform: uppercase;
+    letter-spacing: 8px;
+    color: var(--racing-yellow);
+    text-shadow: 
+        0 0 20px var(--racing-yellow),
+        0 0 40px var(--racing-yellow),
+        0 0 60px var(--ferrari-red),
+        3px 3px 8px var(--carbon-black);
+    margin-bottom: 1rem;
+    animation: titlePulse 2s infinite;
+}
+
+@keyframes titlePulse {
+    0%, 100% {
+        text-shadow: 
+            0 0 20px var(--racing-yellow),
+            0 0 40px var(--racing-yellow),
+            0 0 60px var(--ferrari-red);
+    }
+    50% {
+        text-shadow: 
+            0 0 30px var(--racing-yellow),
+            0 0 60px var(--racing-yellow),
+            0 0 80px var(--ferrari-red);
+    }
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 2rem;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ===== FERRARI BUTTONS ===== */
+.btn {
+    display: inline-block;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Orbitron', monospace;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    transition: left 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn-ferrari {
+    background: linear-gradient(135deg, var(--ferrari-red), var(--ferrari-red-dark));
+    color: var(--white);
+    border-bottom: 5px solid var(--ferrari-red-dark);
+    box-shadow: 0 5px 20px rgba(220, 0, 0, 0.5);
+}
+
+.btn-ferrari:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(220, 0, 0, 0.8);
+}
+
+.btn-yellow {
+    background: linear-gradient(135deg, var(--racing-yellow), #FFB000);
+    color: var(--carbon-black);
+    border-bottom: 5px solid #CC9900;
+    box-shadow: 0 5px 20px rgba(255, 201, 6, 0.5);
+}
+
+.btn-yellow:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 201, 6, 0.8);
+}
+
+.btn-delete {
+    background: linear-gradient(135deg, var(--ferrari-red), var(--ferrari-red-dark));
+    color: white;
+    padding: 8px 20px;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 3px solid var(--ferrari-red-dark);
+}
+
+.btn-delete:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(220, 0, 0, 0.6);
+}
+
+/* ===== F1 TELEMETRY STATS ===== */
+.stats-section {
+    padding: 60px 20px;
+    background: var(--carbon-black);
+    position: relative;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 900;
+    font-family: 'Orbitron', monospace;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    color: var(--racing-yellow);
+    margin-bottom: 3rem;
+    text-shadow: 0 0 20px var(--racing-yellow);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, var(--pit-grey), var(--carbon-black));
+    padding: 2.5rem 2rem;
+    border: 3px solid var(--ferrari-red);
+    border-left: 8px solid var(--ferrari-red);
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 97% 100%, 0 100%);
+    animation: cardPulse 3s infinite;
+}
+
+@keyframes cardPulse {
+    0%, 100% {
+        border-color: var(--ferrari-red);
+        box-shadow: 0 0 10px var(--ferrari-red);
+    }
+    50% {
+        border-color: var(--racing-yellow);
+        box-shadow: 0 0 30px var(--racing-yellow);
+    }
+}
+
+.stat-card::before {
+    content: attr(data-position);
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 6rem;
+    font-weight: 900;
+    color: rgba(220, 0, 0, 0.1);
+    font-family: 'Orbitron', monospace;
+}
+
+.stat-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 10px var(--racing-yellow));
+}
+
+.stat-number {
+    font-size: 4.5rem;
+    font-weight: 900;
+    font-family: 'Orbitron', monospace;
+    color: var(--neon-green);
+    text-shadow: 
+        0 0 10px var(--neon-green),
+        0 0 20px var(--neon-green),
+        0 0 30px var(--neon-green);
+    margin-bottom: 0.5rem;
+    letter-spacing: 3px;
+}
+
+.stat-label {
+    color: var(--racing-yellow);
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 1rem;
+}
+
+.stat-bar {
+    width: 100%;
+    height: 4px;
+    background: var(--pit-grey);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+}
+
+.stat-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--ferrari-red), var(--racing-yellow));
+    animation: barFill 2s ease-out;
+}
+
+@keyframes barFill {
+    from { width: 0; }
+    to { width: 70%; }
+}
+
+/* ===== RACING CLUBS GRID ===== */
+.clubs-section {
+    padding: 60px 20px;
+    background: var(--pit-grey);
+}
+
+.clubs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.club-card {
+    background: linear-gradient(
+        to right,
+        var(--ferrari-red) 0%,
+        var(--ferrari-red) 4%,
+        var(--carbon-black) 4%,
+        var(--carbon-black) 100%
+    );
+    padding: 2rem;
+    border-left: 12px solid var(--ferrari-red);
+    border-top: 3px solid var(--racing-yellow);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.club-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100%;
+    background: linear-gradient(
+        45deg,
+        transparent 40%,
+        rgba(255, 201, 6, 0.1) 40%,
+        rgba(255, 201, 6, 0.1) 60%,
+        transparent 60%
+    );
+}
+
+.club-card:hover {
+    transform: translateX(15px);
+    box-shadow: 
+        -15px 0 30px rgba(220, 0, 0, 0.6),
+        0 5px 20px rgba(0, 0, 0, 0.5);
+    border-left-color: var(--racing-yellow);
+}
+
+.club-card:hover::after {
+    content: '';
+    position: absolute;
+    left: -100px;
+    top: 0;
+    width: 100px;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+    animation: speedLine 0.6s ease-out;
+}
+
+@keyframes speedLine {
+    from { left: -100px; }
+    to { left: 100%; }
+}
+
+.club-card h3 {
+    color: var(--racing-yellow);
+    font-size: 1.8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    font-family: 'Orbitron', monospace;
+}
+
+.club-category {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--ferrari-red), var(--ferrari-red-dark));
+    color: var(--white);
+    padding: 0.4rem 1.2rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-left: 4px solid var(--racing-yellow);
+    margin-bottom: 1rem;
+}
+
+.club-card p {
+    color: var(--silver);
+    margin-bottom: 0.8rem;
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.club-advisor {
+    color: var(--racing-yellow);
+    font-size: 0.95rem;
+    font-style: italic;
+    font-weight: 600;
+}
+
+/* ===== FORMS ===== */
+.form-section {
+    padding: 60px 20px;
+    background: var(--carbon-black);
+    min-height: 70vh;
+}
+
+.form-container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: var(--pit-grey);
+    padding: 3rem;
+    border: 3px solid var(--ferrari-red);
+    border-top: 8px solid var(--racing-yellow);
+    position: relative;
+}
+
+.form-container::before {
+    content: '⚡';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 4rem;
+    opacity: 0.1;
+}
+
+.form-group {
+    margin-bottom: 2rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.8rem;
+    color: var(--racing-yellow);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 1rem;
+    background: var(--carbon-black);
+    border: 2px solid var(--ferrari-red);
+    color: var(--white);
+    font-size: 1rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--racing-yellow);
+    box-shadow: 0 0 20px rgba(255, 201, 6, 0.3);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* ===== TABLES ===== */
+.table-container {
+    overflow-x: auto;
+    background: var(--carbon-black);
+    border: 3px solid var(--ferrari-red);
+    border-top: 8px solid var(--racing-yellow);
+    margin-bottom: 3rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: linear-gradient(135deg, var(--ferrari-red), var(--ferrari-red-dark));
+}
+
+th {
+    padding: 1.2rem;
+    text-align: left;
+    color: var(--racing-yellow);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+}
+
+td {
+    padding: 1.2rem;
+    border-bottom: 1px solid var(--pit-grey);
+    color: var(--silver);
+    font-weight: 600;
+}
+
+tbody tr {
+    background: var(--pit-grey);
+    transition: all 0.3s;
+}
+
+tbody tr:hover {
+    background: rgba(220, 0, 0, 0.1);
+    transform: translateX(5px);
+}
+
+/* ===== ALERTS ===== */
+.alert {
+    padding: 1.2rem;
+    margin-bottom: 1.5rem;
+    border-left: 6px solid;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: none;
+}
+
+.alert.show {
+    display: block;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.alert-success {
+    background: rgba(0, 255, 0, 0.1);
+    color: var(--neon-green);
+    border-left-color: var(--neon-green);
+}
+
+.alert-error {
+    background: rgba(220, 0, 0, 0.1);
+    color: var(--ferrari-red);
+    border-left-color: var(--ferrari-red);
+}
+
+/* ===== FERRARI FOOTER ===== */
+.footer {
+    background: linear-gradient(
+        to right,
+        var(--carbon-black),
+        var(--ferrari-red),
+        var(--carbon-black)
+    );
+    border-top: 5px solid var(--racing-yellow);
+    padding: 2rem 0;
+    margin-top: 4rem;
+}
+
+.footer-content {
+    text-align: center;
+}
+
+.footer-text {
+    color: var(--racing-yellow);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    font-family: 'Orbitron', monospace;
+}
+
+.footer-dev {
+    color: var(--silver);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* ===== LOADING SPINNER ===== */
+.loading-spinner {
+    text-align: center;
+    padding: 4rem;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid var(--pit-grey);
+    border-top: 6px solid var(--ferrari-red);
+    border-right: 6px solid var(--racing-yellow);
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-spinner p {
+    color: var(--racing-yellow);
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1024px) {
+    .hero h1 {
+        font-size: 3rem;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .nav-menu a {
+        padding: 0.8rem 1rem;
+        font-size: 0.85rem;
+    }
+    
+    .hero h1 {
+        font-size: 2.5rem;
+        letter-spacing: 3px;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .clubs-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stat-number {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+    }
+    
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+}
+
+/* ===== EXTRA RACING EFFECTS ===== */
+.checkered-bg {
+    background-image: 
+        linear-gradient(45deg, #1a1a1a 25%, transparent 25%),
+        linear-gradient(-45deg, #1a1a1a 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1a1a1a 75%),
+        linear-gradient(-45deg, transparent 75%, #1a1a1a 75%);
+    background-size: 30px 30px;
+    background-position: 0 0, 0 15px, 15px -15px, -15px 0px;
+}
+
+/* Finish Line Animation */
+@keyframes finishLine {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 60px 60px;
+    }
+}

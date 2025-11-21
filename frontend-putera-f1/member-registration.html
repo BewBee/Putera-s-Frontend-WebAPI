@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Club - Ferrari F1 Theme</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🏎️ STUDENT CLUB PORTAL</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">🏁 HOME</a></li>
+                <li><a href="club-registration.html">🔧 REGISTER CLUB</a></li>
+                <li><a href="member-registration.html" class="active">🏆 JOIN CLUB</a></li>
+                <li><a href="view-report.html">📊 REPORTS</a></li>
+                <li><a href="about.html">ℹ️ ABOUT</a></li>
+                <li><a href="faq.html">❓ FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="form-section">
+        <div class="container">
+            <h2 class="section-title">🏎️ JOIN RACING TEAM</h2>
+            <div id="alert" class="alert"></div>
+            <div class="form-container">
+                <form id="memberForm" onsubmit="registerMember(event)">
+                    <div class="form-group">
+                        <label for="studentId">🎫 RACER ID *</label>
+                        <input type="text" id="studentId" required placeholder="e.g., A001">
+                    </div>
+                    <div class="form-group">
+                        <label for="fullName">👤 FULL NAME *</label>
+                        <input type="text" id="fullName" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">📧 EMAIL *</label>
+                        <input type="email" id="email" required placeholder="racer@student.edu.my">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">📱 PHONE NUMBER</label>
+                        <input type="tel" id="phone" placeholder="0123456789">
+                    </div>
+                    <div class="form-group">
+                        <label for="clubSelect">🏁 SELECT TEAM *</label>
+                        <select id="clubSelect" required>
+                            <option value="">SELECT A TEAM</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="membershipType">⚡ POSITION *</label>
+                        <select id="membershipType" required>
+                            <option value="Regular">RACER</option>
+                            <option value="Committee">ENGINEER</option>
+                            <option value="President">TEAM PRINCIPAL</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-ferrari" style="width: 100%;">
+                        🏆 JOIN TEAM
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text">© 2025 STUDENT CLUB PORTAL | FERRARI F1 THEME</p>
+                <p class="footer-dev">DEVELOPED BY PUTERA ADAM FAISAL</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script src="script.js"></script>
+</body>
+</html>
